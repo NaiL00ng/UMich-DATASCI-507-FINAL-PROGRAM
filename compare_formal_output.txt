@@ -1,0 +1,22 @@
+results.json
+  my leaves 1777 (after leaving out 48 out-of-scope leaves), formal leaves 2094, shared 1777
+  shared leaves by kind: {'integer': 657, 'text': 276, 'continuous': 844}; largest absolute difference among continuous leaves 5.95e-14 (transfer/tfidf|token|80/difference_high_filing)
+  audit: case IDs in order: 20 leaves
+  B90 integer endpoints and points (budget_intervals): 72 leaves
+  shared: filing- and company-level intervals and SE: 288 leaves
+  transfer: evaluation minus development (difference, SE, interval; two levels): 210 leaves
+  transfer: filing- and company-level intervals and SE: 180 leaves
+  only in mine: 0; only in the formal file: 317 {'archives': 23, 'evidence_groups': 27, 'misses': 3, 'shared': 96, 'targets': 90, 'transfer': 60, 'uniform_transfer': 18}
+transfer.csv
+  rows 30 / 30, matched by ('method', 'unit', 'target'); cells compared {'text': 60, 'integer': 180, 'continuous': 480}; largest absolute difference 5.95e-14
+  same row order: False (mine starts with 'reference item 80', the formal file with 'centroid item 80')
+  columns only in the formal file: ['all_questions', 'coverage_all_questions']; only in mine: []
+shared_budgets.csv
+  rows 48 / 48, matched by ('kind', 'first', 'second', 'unit', 'budget'); cells compared {'text': 222, 'integer': 162, 'continuous': 336}; largest absolute difference 2.82e-14
+  same row order: False (mine starts with 'coverage reference  item 25', the formal file with 'coverage centroid  item 25')
+  columns only in the formal file: ['all_questions', 'coverage_all_questions', 'difference_all_questions']; only in mine: []
+audit_sample.csv
+  cases 20 / 20; same IDs in the same order: True; all 7 columns equal: True; byte-identical: True (sha256 487b079e0759c93f / 487b079e0759c93f)
+  strata {'A': 8, 'B': 5, 'C': 5, 'D': 2}; distinct filings 20; distinct companies 16
+
+DISAGREEMENTS: 0
