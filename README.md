@@ -172,4 +172,4 @@ and produced the expected outputs.
 Codex wrote and executed most of the Python code for evidence retrieval, statistical analysis, and visualization, and drafted the initial LaTeX document structure (including the IEEE formatting setup). Claude assisted in
 reviewing the experimental design, independently recalculated key statistical metrics from the saved baseline rankings, and contributed to the manuscript text and figures. Gemini provided feedback and suggestions on the final structure and phrasing of the paper.
 
-For the manual audit (Sec.~\ref{sec:manual-audit}), Codex generated the initial case records. The author verified all 20 records and assumes full responsibility for the analysis, interpretations, and final manuscript. This study uses the annotated data and retriever scores released by the authors of FinQA~\cite{finqa,repo}.
+For the manual audit, Codex generated the initial case records. The author verified all 20 records and assumes full responsibility for the analysis, interpretations, and final manuscript. This study uses the annotated data and retriever scores released by the authors of FinQA.
