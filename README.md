@@ -165,8 +165,11 @@ downloaded at run time and is not redistributed here.
 
 ## Use of generative AI
 
-OpenAI Codex suggested the initial research topic. The author selected the final research question and developed the evaluation design with assistance from Codex and Anthropic Claude. The author selected Qwen for the additional experiment and approved each evaluation protocol before testing.
+OpenAI Codex inspired our initial research topics, each of which underwent a brief exploratory evaluation. The author defined the final research questions and established the evaluation protocols. Beyond the baseline
+experiments, the author selected Qwen3.5-9B for the incremental experiment and verified all evaluation procedures prior to testing. Core functions were also manually reviewed to verify that they implemented the intended logic
+and produced the expected outputs.
 
-Codex wrote and executed most of the Python code for retrieval, statistical analysis, and visualization. It also drafted the manuscript. Claude reviewed the experimental design, independently recomputed the main statistics from the saved baseline rankings, checked references, and contributed to the manuscript and figures.
+Codex wrote and executed most of the Python code for evidence retrieval, statistical analysis, and visualization, and drafted the initial LaTeX document structure (including the IEEE formatting setup). Claude assisted in
+reviewing the experimental design, independently recalculated key statistical metrics from the saved baseline rankings, and contributed to the manuscript text and figures. Gemini provided feedback and suggestions on the final structure and phrasing of the paper.
 
-For the manual audit, Codex drafted case notes and proposed classifications. The author approved all 20 records and assumes responsibility for the analysis, interpretation, and final manuscript. The study uses the FinQA authors’ released annotations and retriever scores.
+For the manual audit (Sec.~\ref{sec:manual-audit}), Codex generated the initial case records. The author verified all 20 records and assumes full responsibility for the analysis, interpretations, and final manuscript. This study uses the annotated data and retriever scores released by the authors of FinQA~\cite{finqa,repo}.
