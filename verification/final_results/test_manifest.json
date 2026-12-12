@@ -1,0 +1,49 @@
+{
+  "recorded_at": "2026-12-08T17:31:46-05:00",
+  "code_freeze_commit": "ee19fa63ed791431b75e5c4ca69743735158006a",
+  "scoring_commit": "8e010188f6beabed7311916dc0f093649133b714",
+  "settings_sha256": "c5c297446cff356d939312a3b4b109174460ed084cf1d47cec59f5582fd62837",
+  "test_data_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+  "fresh_test_scoring_invocations": 1,
+  "archive_sha256": {
+    "verification/final_runs/dev/rankings.jsonl.gz": "720faf4797f46da293b49b8f158d89900331c1c9b3fb84fff99266453f3b3191",
+    "verification/final_runs/dev/run.json": "0606813502e2199925518a50d11c30c193f9b183612f7460bcd8b8ae5d94a3d7",
+    "verification/final_runs/test/rankings.jsonl.gz": "08cc92bc5a491d40398a9bfc6e99e3c637ea01d63e7eac5b4062cb36832637aa",
+    "verification/final_runs/test/run.json": "604d2c1ee70addf7c8fb95259e6323ac73183d3615560e3681bc15a3a55c1e0b"
+  },
+  "archived_output_sha256": {
+    "verification/final_results/test/audit_sample.csv": "487b079e0759c93f6430d898fc1e21edea0510937054ddc171f3cdf227b835cd",
+    "verification/final_results/test/curves.csv": "6facfcb2a7239ccd7e2c6325f36309cc936088fa6efbd014226d847bba716bec",
+    "verification/final_results/test/expected_item_curves.csv": "915eb229652698100177b19051aec1284bc6cefced4f1094a3c17bf087812fd4",
+    "verification/final_results/test/results.json": "f92938103f8262a5d9ddf0a985d43bd1a7c97cb861993f003aee4ddd2149b984",
+    "verification/final_results/test/shared_budgets.csv": "324d857c3bf9bb10f215dcca043977441e253bfffa092f022920a12eb34dce08",
+    "verification/final_results/test/transfer.csv": "22616e2da99f7cd24e2e7ca431321e275e6977af89e339cb3ff0bbf59844a082",
+    "verification/final_results/test_comparison.json": "a7ed224eac5fb0e1df76080c603f90dffb777d5eddbfbc5cc4d9597aa7d5ea10"
+  },
+  "comparison": {
+    "program": "claude_review/final_analysis/final_analysis.py",
+    "original_sha256": "cef8e9a3cc8664f82805566db61aba3c086ba2389465cf481138e9b98261d5ff",
+    "approved_scope_copy_sha256": "e1b09797b76bf96a5a45100a8e5368830b22ba6b353c91994272d563122991fb",
+    "reference_results_sha256": "942afc6e066f8bfd683464d2f36ff22e7c295f0fad361718b4e317a26d2acc44",
+    "reference_results_sha256_note": "Identifies the exact JSON bytes produced in the original local run. Floating-point last digits can vary across platforms. For a replay from the same frozen archives and settings, use verification.compare_final for numerical agreement: exact integer endpoints, counts, IDs and input hashes, and continuous values matching to two decimal places.",
+    "scope": "Two pending paired randomized-tie comparisons omitted from independent computation. All approved reference fields compared.",
+    "checked_leaves": 1777,
+    "skipped": [],
+    "mismatches": [],
+    "scope_patch": "verification/final_results/approved_reference.patch",
+    "scope_patch_sha256": "dfcac5ec7846ee091ac10970580b918d908e3ae4b9ebfa14ea1fc8d9c89119d6"
+  },
+  "verification": {
+    "curve_points_recounted_from_rankings": 1010,
+    "audit_cases": 20,
+    "audit_distinct_filings": 20,
+    "stratum_counts": {
+      "A": 8,
+      "B": 5,
+      "C": 5,
+      "D": 2
+    },
+    "dev_test_filings": 93,
+    "dev_test_companies": 78
+  }
+}

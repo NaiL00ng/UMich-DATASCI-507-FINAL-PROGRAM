@@ -1,0 +1,45 @@
+{
+  "split": "dev",
+  "total_questions": 883,
+  "questions": 883,
+  "excluded": {},
+  "reference": {
+    "available": true,
+    "questions": 883
+  },
+  "git_commit": "ee19fa63ed791431b75e5c4ca69743735158006a",
+  "freeze_status": "frozen",
+  "settings_sha256": "c5c297446cff356d939312a3b4b109174460ed084cf1d47cec59f5582fd62837",
+  "rankings_sha256": "720faf4797f46da293b49b8f158d89900331c1c9b3fb84fff99266453f3b3191",
+  "ranking_source_sha256": {
+    "rank_items.py": "2ebd77ba0c958bcb095f6288a18943a655d4e1fd0353cfa8cb4e42982390e19a",
+    "evidence_audit.py": "0205cc3507a9c7b54164fa36d76cde48144ecd3db0dc80ba61d0d1cb58627cb7",
+    "semantic_pilot.py": "fe98dc03408f8c627fa17865e91dcd5d6f634ad0a4ee11b703ea60f8be40da8a"
+  },
+  "pages": 299,
+  "unique_inputs": 9077,
+  "truncated_encoder_inputs": 1,
+  "finqa_commit": "0f16e2867befa6840783e58be38c9efb9229d742",
+  "split_sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+  "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "minilm_scoring": "one score per distinct rendered item text per question",
+  "hybrid": {
+    "role": "exploratory",
+    "descending_scores": [
+      "tfidf",
+      "minilm"
+    ]
+  },
+  "asset_sha256": {
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "onnx/model.onnx": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"
+  },
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  }
+}

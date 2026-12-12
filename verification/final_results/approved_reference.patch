@@ -1,0 +1,30 @@
+--- claude_review/final_analysis/final_analysis.py
++++ reproduced/peer_check/accepted_final_analysis.py
+@@ -287,8 +287,6 @@
+     for b in shared["item"]:                                     # TF-IDF with a random order inside ties, instead of the frozen text-first rule
+         chance = tie_probability(ev, b)
+         columns[f"ties|coverage|{b}"] = chance
+-        columns[f"ties|minus_minilm|{b}"] = chance - ind(ev, "minilm", "item", b)
+-        columns[f"ties|hybrid_minus|{b}"] = ind(ev, "hybrid", "item", b) - chance
+     budgets = {f"{name}|{unit}": minima(ev, name, unit) for name in methods for unit in UNITS}
+     dev_columns = {f"transfer|{name}|{unit}|{t}": ind(dev, name, unit, dev_budgets[name][unit][str(t)])
+                    for name in methods if name in dev[0]["order"] for unit in UNITS for t in targets}
+@@ -409,18 +407,6 @@
+         R["ties"][f"token|{label}"] = [first_reach(v, t)[0] for t in targets]
+         print(f"  token {label:26s} {R['ties'][f'token|{label}']}")
+ 
+-    print("  the three shared item budgets again with TF-IDF scored as the expectation over random orders inside ties (frozen rule in brackets):")
+-    for b in shared["item"]:
+-        line = f"    {b}%: TF-IDF expected coverage {100 * columns[f'ties|coverage|{b}'].mean():.2f}% [{100 * columns[f'single|tfidf|item|{b}'].mean():.2f}%]"
+-        for key, label, frozen in ((f"ties|minus_minilm|{b}", "TF-IDF minus MiniLM", f"paired|tfidf|minilm|item|{b}"), (f"ties|hybrid_minus|{b}", "hybrid minus TF-IDF", f"paired|hybrid|tfidf|item|{b}")):
+-            cells = []
+-            for level in levels:
+-                low, high, se = interval(rep[level][key])
+-                cells.append(f"{level} [{low:+.2f}, {high:+.2f}]")
+-                R["ties"][f"{key}|{level}"] = dict(value=100 * columns[key].mean(), low=low, high=high, se=se)
+-            line += f" | {label} {100 * columns[key].mean():+.2f} [{100 * columns[frozen].mean():+.2f}] " + " ".join(cells)
+-        print(line)
+-
+     # 7. tokens actually kept
+     print(f"\n7. SHARE OF PAGE TOKENS ACTUALLY KEPT AT THE DEVELOPMENT B{primary} (mean over questions)")
+     R["kept_tokens"] = {}

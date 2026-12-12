@@ -1,0 +1,48 @@
+{
+  "split": "test",
+  "questions": 1147,
+  "frozen_utc": "2026-12-11T22:10:02.372254+00:00",
+  "model": {
+    "ollama_version": "0.40.21",
+    "model": "qwen3.5:9b",
+    "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+    "details": {
+      "format": "safetensors",
+      "parameter_size": "9.7B",
+      "quantization_level": "nvfp4",
+      "runner": "mlx"
+    }
+  },
+  "context_distribution": {
+    "4096": 1147
+  },
+  "system": "Select the items most relevant to answering the question. Return a JSON array of exactly the requested number of distinct integer item IDs, most relevant first. Use only the listed items. Output IDs only.",
+  "options": {
+    "temperature": 0,
+    "seed": 508,
+    "num_ctx": 4096,
+    "num_predict": 512
+  },
+  "think": false,
+  "stream": false,
+  "format": "Same JSON schema as the pilot, generated separately for n and k.",
+  "prompt_template": "Question: {question}\nSelect {k} of {n} items.\nItems:\n[{number}] {text} (one per line)",
+  "order": "Test JSON order; one-based canonical pre-text, post-text, then table rows including header.",
+  "item_budget": "Exactly floor(n/2) distinct one-based integers, most relevant first.",
+  "context_rule": "Tokenize full system and user strings without padding/truncation. Reserve 64 chat tokens and 512 output. Use smallest power of two >=4096 fitting the total. All items sent in one request. Check returned prompt count equals separately tokenized inputs + 17 (verified on all 20 pilot calls).",
+  "invalid": "One attempt, no repair or resampling. Require the matching model, done, normal stop, full expected prompt, JSON array of exactly k different integers in [1,n]. Nonconforming or unavailable selection counts as zero in all-question coverage. Additionally describe valid-only results on identical paired rows.",
+  "resume_rule": "Durably record before dispatch. A started request without a persisted reply is counted interrupted and never resent.",
+  "analysis": "Primary: complete strict annotated-ID coverage, question-weighted; paired Qwen minus each archived baseline at 50%. Sorted annual reports resampled with replacement, all their questions together; repeat with company clusters. Use a fresh NumPy PCG64(508) for each grouping, 100000 multinomial draws; pair methods within each draw. Percentile 95% intervals plus 97.5% intervals per contrast (Bonferroni family of two within each grouping).",
+  "inference_scope": "Additional benchmark evaluation designed after the published baseline results and development pilot.",
+  "test_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+  "rankings_sha256": "08cc92bc5a491d40398a9bfc6e99e3c637ea01d63e7eac5b4062cb36832637aa",
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "inputs_sha256": "8d9736855ba1a40d65fc0aa80106818627d14297f050e80096fc9074512c3d9c",
+  "sources_sha256": {
+    "draft_qwen_extraction/test_50/run_test.py": "0a4dd28b603292579b3b3eb51e1bf36a2e6b88e24dba813d5a022835161c573d",
+    "draft_qwen_extraction/run_selection.py": "c7eed988cc29e67050a4781b7389dae41a7ec549d9230a104d1401caaee9b67c",
+    "llm_pilot/run_dev.py": "9a1c0b3d048000532a38a9f21d5db9d5b50b83b48df038f6dd945196af4d6a62",
+    "verification/evidence_audit.py": "0205cc3507a9c7b54164fa36d76cde48144ecd3db0dc80ba61d0d1cb58627cb7"
+  },
+  "dev_protocol_sha256": "f48d1fe1470b0c7ac020007e52dd8ecc92ec185648aca139803fcf30e2700908"
+}

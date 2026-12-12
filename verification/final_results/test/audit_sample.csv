@@ -1,0 +1,21 @@
+stratum,id,filing,evidence_items,page_items,gold_kept_tfidf,gold_kept_minilm
+"A both miss, multi-item, partly retrieved",DRE/2008/page_46.pdf-2,DRE/2008,4,27,2,2
+"A both miss, multi-item, partly retrieved",DRE/2002/page_15.pdf-3,DRE/2002,3,33,2,1
+"A both miss, multi-item, partly retrieved",GS/2015/page_188.pdf-4,GS/2015,2,40,1,1
+"A both miss, multi-item, partly retrieved",AON/2007/page_175.pdf-1,AON/2007,3,17,2,1
+"A both miss, multi-item, partly retrieved",DISCA/2011/page_49.pdf-4,DISCA/2011,2,16,0,1
+"A both miss, multi-item, partly retrieved",HUM/2017/page_118.pdf-3,HUM/2017,5,11,1,2
+"A both miss, multi-item, partly retrieved",STT/2006/page_95.pdf-2,STT/2006,3,35,2,2
+"A both miss, multi-item, partly retrieved",PNC/2012/page_68.pdf-1,PNC/2012,2,37,1,1
+B only TF-IDF complete,ETR/2011/page_301.pdf-3,ETR/2011,1,27,1,0
+B only TF-IDF complete,DVN/2012/page_77.pdf-2,DVN/2012,3,26,3,2
+B only TF-IDF complete,IP/2006/page_31.pdf-3,IP/2006,2,39,2,1
+B only TF-IDF complete,ETR/2003/page_157.pdf-2,ETR/2003,2,21,2,1
+B only TF-IDF complete,AAL/2013/page_172.pdf-1,AAL/2013,2,26,2,1
+C only MiniLM complete,UNP/2010/page_21.pdf-1,UNP/2010,3,14,2,3
+C only MiniLM complete,AAPL/2006/page_131.pdf-1,AAPL/2006,2,79,1,2
+C only MiniLM complete,DVN/2018/page_35.pdf-3,DVN/2018,2,20,1,2
+C only MiniLM complete,PKG/2005/page_74.pdf-4,PKG/2005,1,34,0,1
+C only MiniLM complete,MSI/2012/page_87.pdf-3,MSI/2012,1,33,0,1
+"D both miss, other",CDNS/2018/page_66.pdf-3,CDNS/2018,2,26,0,0
+"D both miss, other",GS/2017/page_86.pdf-1,GS/2017,1,35,0,0

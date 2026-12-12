@@ -1,0 +1,212 @@
+{
+  "cases": 20,
+  "valid": 20,
+  "invalid_cases": [],
+  "validity_issue_counts": {},
+  "latency_seconds": {
+    "total": 76.22878028993728,
+    "minimum": 1.5660372499842197,
+    "median": 3.579379354501725,
+    "mean": 3.8114390144968637,
+    "p95_nearest_rank": 6.474113833013689,
+    "maximum": 7.6062288749963045
+  },
+  "all_queries_end_to_end": {
+    "methods": {
+      "qwen": {
+        "cases": 20,
+        "complete": 18,
+        "complete_rate": 0.9,
+        "found_evidence": 32,
+        "total_evidence": 34,
+        "micro_recall": 0.9411764705882353,
+        "macro_recall": 0.95
+      },
+      "tfidf": {
+        "cases": 20,
+        "complete": 18,
+        "complete_rate": 0.9,
+        "found_evidence": 31,
+        "total_evidence": 34,
+        "micro_recall": 0.9117647058823529,
+        "macro_recall": 0.925
+      },
+      "minilm": {
+        "cases": 20,
+        "complete": 16,
+        "complete_rate": 0.8,
+        "found_evidence": 29,
+        "total_evidence": 34,
+        "micro_recall": 0.8529411764705882,
+        "macro_recall": 0.8833333333333333
+      }
+    },
+    "paired_complete": {
+      "tfidf": {
+        "cases": 20,
+        "qwen_only_complete": [
+          8
+        ],
+        "baseline_only_complete": [
+          4
+        ],
+        "both_complete": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "neither_complete": [
+          3
+        ],
+        "ties": 18,
+        "difference_percentage_points": 0.0
+      },
+      "minilm": {
+        "cases": 20,
+        "qwen_only_complete": [
+          1,
+          5,
+          15
+        ],
+        "baseline_only_complete": [
+          4
+        ],
+        "both_complete": [
+          2,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "neither_complete": [
+          3
+        ],
+        "ties": 16,
+        "difference_percentage_points": 10.0
+      }
+    }
+  },
+  "valid_replies_only": {
+    "methods": {
+      "qwen": {
+        "cases": 20,
+        "complete": 18,
+        "complete_rate": 0.9,
+        "found_evidence": 32,
+        "total_evidence": 34,
+        "micro_recall": 0.9411764705882353,
+        "macro_recall": 0.95
+      },
+      "tfidf": {
+        "cases": 20,
+        "complete": 18,
+        "complete_rate": 0.9,
+        "found_evidence": 31,
+        "total_evidence": 34,
+        "micro_recall": 0.9117647058823529,
+        "macro_recall": 0.925
+      },
+      "minilm": {
+        "cases": 20,
+        "complete": 16,
+        "complete_rate": 0.8,
+        "found_evidence": 29,
+        "total_evidence": 34,
+        "micro_recall": 0.8529411764705882,
+        "macro_recall": 0.8833333333333333
+      }
+    },
+    "paired_complete": {
+      "tfidf": {
+        "cases": 20,
+        "qwen_only_complete": [
+          8
+        ],
+        "baseline_only_complete": [
+          4
+        ],
+        "both_complete": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "neither_complete": [
+          3
+        ],
+        "ties": 18,
+        "difference_percentage_points": 0.0
+      },
+      "minilm": {
+        "cases": 20,
+        "qwen_only_complete": [
+          1,
+          5,
+          15
+        ],
+        "baseline_only_complete": [
+          4
+        ],
+        "both_complete": [
+          2,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "neither_complete": [
+          3
+        ],
+        "ties": 16,
+        "difference_percentage_points": 10.0
+      }
+    }
+  }
+}

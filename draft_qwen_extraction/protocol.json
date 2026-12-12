@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:9b",
+  "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+  "split": "dev",
+  "previous_pilot_hashes": {
+    "input_sha256": "7b88b4fc3a965ca49edcb2a4a17fe82b0720e864ad0c4c01ccc3bc09a68179dc",
+    "split_sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51",
+    "rankings_sha256": "720faf4797f46da293b49b8f158d89900331c1c9b3fb84fff99266453f3b3191"
+  },
+  "inputs_sha256": "6f23158e188ee516cdbda02dee93bb06bee0993b75c5e3da61ccd79cf15da2eb",
+  "system": "Select the items most relevant to answering the question. Return a JSON array of exactly the requested number of distinct integer item IDs, most relevant first. Use only the listed items. Output IDs only.",
+  "options": {
+    "temperature": 0,
+    "seed": 508,
+    "num_ctx": 4096,
+    "num_predict": 512
+  },
+  "think": false,
+  "stream": false,
+  "schema_example_for_k_3_n_6": {
+    "type": "array",
+    "items": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "minItems": 3,
+    "maxItems": 3,
+    "uniqueItems": true
+  },
+  "user_template": "Question: {question}\nSelect {k} of {n} items.\nItems:\n[1] {text} ...",
+  "order": "Frozen candidate order, all pre/post text followed by all table rows, header included.",
+  "budget": "k = floor(n/2). One independent call per question. One-based integer IDs.",
+  "scoring": "First response only, no repair. Require normal stop, JSON array, exactly k distinct in-range integers. Invalid output fails end-to-end complete coverage; compare valid outputs separately. Compare annotated item identities."
+}

@@ -1,0 +1,19 @@
+{
+  "checked_leaves": 1492,
+  "skipped": [
+    "settings_sha256: 9b7dcbe538ace1b03f760542518b6434145a3e3a066912225ae4fc746bed2456 -> f4b8d84c92ba0ba07a7c46233a23c551774c138b9d09d7f522898814e3caa86a",
+    "ties/ties|minus_minilm|25|filing: pending approval",
+    "ties/ties|minus_minilm|25|company: pending approval",
+    "ties/ties|hybrid_minus|25|filing: pending approval",
+    "ties/ties|hybrid_minus|25|company: pending approval",
+    "ties/ties|minus_minilm|50|filing: pending approval",
+    "ties/ties|minus_minilm|50|company: pending approval",
+    "ties/ties|hybrid_minus|50|filing: pending approval",
+    "ties/ties|hybrid_minus|50|company: pending approval",
+    "ties/ties|minus_minilm|75|filing: pending approval",
+    "ties/ties|minus_minilm|75|company: pending approval",
+    "ties/ties|hybrid_minus|75|filing: pending approval",
+    "ties/ties|hybrid_minus|75|company: pending approval"
+  ],
+  "mismatches": []
+}

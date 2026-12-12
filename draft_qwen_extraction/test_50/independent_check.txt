@@ -1,0 +1,2 @@
+Verified 1,147 full-page records, 1129 valid Qwen selections, and all paired percentile intervals (seed 508, 100,000 draws per level).
+Complete questions for Qwen, TF-IDF, MiniLM: 1023 997 1000

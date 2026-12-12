@@ -1,0 +1,55 @@
+{
+  "status": "frozen",
+  "coverage_targets_pct": [80, 90, 95],
+  "primary_target_pct": 90,
+  "development_budgets_pct": {
+    "tfidf": {
+      "item": {"80": 29, "90": 50, "95": 77},
+      "token": {"80": 34, "90": 58, "95": 81}
+    },
+    "minilm": {
+      "item": {"80": 33, "90": 56, "95": 70},
+      "token": {"80": 39, "90": 63, "95": 77}
+    },
+    "hybrid": {
+      "item": {"80": 28, "90": 48, "95": 64},
+      "token": {"80": 33, "90": 53, "95": 74}
+    },
+    "reference": {
+      "item": {"80": 15, "90": 28, "95": 53},
+      "token": {"80": 18, "90": 35, "95": 58}
+    },
+    "centroid": {
+      "item": {"80": 65, "90": 77, "95": 88},
+      "token": {"80": 73, "90": 85, "95": 91}
+    },
+    "uniform_expected": {
+      "item": {"80": 90, "90": 97, "95": 100}
+    }
+  },
+  "bootstrap": {
+    "cluster": "filing",
+    "sensitivity_cluster": "company",
+    "seed": 508,
+    "draws": 100000
+  },
+  "extensions": {
+    "hybrid": "included_exploratory",
+    "minilm_finetuning": "omitted_to_prioritize_frozen_retrieval_evaluation_and_error_audit",
+    "question_dependent_budget": "pilot_only_no_formal_arm_due_to_time_and_unvalidated_budget_matching"
+  },
+  "shared_budgets_pct": {
+    "item": [25, 50, 75],
+    "token": [25, 50, 75]
+  },
+  "hybrid": {
+    "role": "exploratory",
+    "descending_scores": ["tfidf", "minilm"]
+  },
+  "audit": {
+    "item_budget_pct": 50,
+    "quotas": {"A": 8, "B": 5, "C": 5, "D": 2},
+    "stratum_order": ["A", "B", "C", "D"],
+    "hash_seed": "507"
+  }
+}

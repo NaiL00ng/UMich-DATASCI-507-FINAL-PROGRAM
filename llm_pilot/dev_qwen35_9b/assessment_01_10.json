@@ -1,0 +1,158 @@
+[
+  {
+    "case": 1,
+    "method": "minilm",
+    "verdict": "false_abstention",
+    "note": "[table_1] and [table_2] give the amounts due in 2016 and 2017 in thousands of USD. The increase is (766451−204079)/204079 = 275.57%. The calculation does not require the 2015 base the model requested.",
+    "issues": []
+  },
+  {
+    "case": 1,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "[table_1] and [table_2] give 204,079 for 2016 and 766,451 for 2017 in thousands of USD. Using 2016 as the base yields a 275.57% increase. The model quoted both amounts correctly but declined to calculate because the source did not show the formula.",
+    "issues": []
+  },
+  {
+    "case": 2,
+    "method": "minilm",
+    "verdict": "false_abstention",
+    "note": "[table_2] gives USD 60,786 million in 2008 and USD 74,843 million in 2009, an increase of 23.13%. The reply quoted the prior year's value while claiming it was missing.",
+    "issues": []
+  },
+  {
+    "case": 2,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "[table_2] lists amortized costs of USD 74,843 million in 2009 and USD 60,786 million in 2008. The year-over-year change is (74843−60786)/60786 = 23.13%. The model declined to calculate because the source lacked an explicit percentage or formula.",
+    "issues": []
+  },
+  {
+    "case": 3,
+    "method": "minilm",
+    "verdict": "ambiguous",
+    "note": "The two expenses in [text_5] give 0.6/0.8 = 0.75. [text_10] and [text_13] also report USD 5.7 million for 2015. The model reasonably interpreted the question as asking for annual totals and noted the missing 2014 annual total. It did not give the separately calculable ratio of quarterly expenses.",
+    "issues": []
+  },
+  {
+    "case": 3,
+    "method": "tfidf",
+    "verdict": "ambiguous",
+    "note": "[text_5] reports transaction expenses of USD 0.6 million for the quarter ended March 2015 and USD 0.8 million for the quarter ended December 2014. Their ratio is 0.75. [text_10] also reports 5.7 million for 2015. The model distinguished quarterly amounts from annual totals but also gave March as the quarter-end month for 2014.",
+    "issues": [
+      "The reply incorrectly identifies March as the end of the 2014 quarter."
+    ]
+  },
+  {
+    "case": 4,
+    "method": "minilm",
+    "verdict": "supported_answer",
+    "note": "[text_1] establishes an initial investment of USD 100 on 2013-12-31 with dividends reinvested. [table_6] gives USD 96.50 on 2018-12-31. The model calculated a cumulative return of −3.5%.",
+    "issues": []
+  },
+  {
+    "case": 4,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "[text_1], [table_1] and [table_6] give a starting investment of USD 100 and an ending value of USD 96.50 with dividends reinvested, a five-year cumulative return of −3.5%. The model called the balances stock prices, requested intervening years and even claimed that 2018 was missing.",
+    "issues": [
+      "The reply mislabels the value of a total return investment as a stock price."
+    ]
+  },
+  {
+    "case": 5,
+    "method": "minilm",
+    "verdict": "justified_abstention",
+    "note": "[table_1] gives 219 for LKQ in 2013. The 147 in [table_2] belongs to the S&P 500 and cannot replace the peer group value. The reply correctly identified the missing denominator. The ratio does not require a NASDAQ value.",
+    "issues": [
+      "The reply also mentions a missing NASDAQ value, which does not affect the decision to abstain."
+    ]
+  },
+  {
+    "case": 5,
+    "method": "tfidf",
+    "verdict": "supported_answer",
+    "note": "[table_1] and [table_3] give cumulative investment values of 219 and 140 as of 2013-12-31. The ratio is 219/140 ≈ 1.56. The comparison group, period and ratio are all correct.",
+    "issues": []
+  },
+  {
+    "case": 6,
+    "method": "minilm",
+    "verdict": "supported_answer",
+    "note": "[table_1] and [table_4] show the count rising from 3,369 at the beginning of 2011 to 3,460 at year-end. Growth was 91/3369 ≈ 2.7%. The 95 additions and 4 closures in [table_2] and [table_3] reconcile to the net increase of 91.",
+    "issues": []
+  },
+  {
+    "case": 6,
+    "method": "tfidf",
+    "verdict": "partial_answer",
+    "note": "[table_1] and [table_4] give opening and closing counts of 3,369 and 3,460 for 2011. The model correctly calculated the net increase of 91 (95 openings and 4 closures) but omitted the requested growth rate of 91/3369 ≈ 2.70%.",
+    "issues": []
+  },
+  {
+    "case": 7,
+    "method": "minilm",
+    "verdict": "ambiguous",
+    "note": "Of the three entries in [table_3], [table_4] and [table_5], two are −2,920 and −507. The other displays “2014.” The reference program ignores that entry and returns −3,427. The excerpt does not establish whether “2014” represents zero. The reply repeated the value without explaining this ambiguity, gave an imprecise rationale and ended mid-sentence.",
+    "issues": [
+      "The source contains an ambiguous encoding of “2014.” Generation stopped at the output limit."
+    ]
+  },
+  {
+    "case": 7,
+    "method": "tfidf",
+    "verdict": "ambiguous",
+    "note": "[table_3] gives −2,920 and [table_5] gives −507. The 2011 discontinued operations entry in [table_4] displays an ambiguous “2014.” The reference program excludes that amount and returns −3,427. The excerpt does not uniquely establish this result. The reply reproduced “$2,014” without flagging a possible character conversion error and ended mid-sentence.",
+    "issues": [
+      "The source contains an ambiguous encoding of “2014.” Generation stopped at the output limit."
+    ]
+  },
+  {
+    "case": 8,
+    "method": "minilm",
+    "verdict": "false_abstention",
+    "note": "[text_22] dates the schedule to 2006-03-31. If the question refers to the first two scheduled years, [table_1] and [table_2] show a decline from 1,703 to 1,371 in 2007–2008, in thousands of USD. The drop is USD 332 thousand, or 19.50%. The model listed both numbers but requested amounts after 2010 and treated thousands of dollars as dollars. The written reference of 25% conflicts with the program's 19.495%.",
+    "issues": [
+      "The reply omits the factor of one thousand in the units. The word “current” is ambiguous, so a conditional answer was possible. The last sentence is incomplete."
+    ]
+  },
+  {
+    "case": 8,
+    "method": "tfidf",
+    "verdict": "justified_abstention",
+    "note": "[table_5] gives the total across years, USD 4,819 thousand. The 2004–2006 rents in [text_21] are historical expenses. The excerpt lacks future lease payments by year, so the model reasonably declined to estimate a decline from those two sources.",
+    "issues": []
+  },
+  {
+    "case": 9,
+    "method": "minilm",
+    "verdict": "incorrect_or_unsupported",
+    "note": "The goodwill amount in [table_6] is 202,000. The value 11,800 is a rendered column header. [table_7] gives an estimated total price of 267,100 and [text_18] an initial price of 248,100. The reply used 11,800/248,100 = 4.75% in error. The share based on the estimated total price is approximately 75.63%.",
+    "issues": []
+  },
+  {
+    "case": 9,
+    "method": "tfidf",
+    "verdict": "incorrect_or_unsupported",
+    "note": "[table_6] gives goodwill of 202,000 and [table_7] an estimated total price of 267,100, yielding approximately 75.63%. [text_18] explicitly describes 248,100 as the initial adjustable price. The model mistook the header 11,800 for goodwill and declined to answer. The final sentence was cut off.",
+    "issues": [
+      "The final sentence was cut off. The model also declined unnecessarily."
+    ]
+  },
+  {
+    "case": 10,
+    "method": "minilm",
+    "verdict": "ambiguous",
+    "note": "[table_4] supports the three amounts of USD 1,654/1,251/1,030 million cited by the model. The question specifies no operation. The model claimed the sum was missing, although the question does not request it. The figures sum directly to 3,935 if needed. The hidden program takes the mean.",
+    "issues": [
+      "The reply assumes without justification that the question requires a sum."
+    ]
+  },
+  {
+    "case": 10,
+    "method": "tfidf",
+    "verdict": "ambiguous",
+    "note": "The question is a table fragment with no instruction to average, sum or perform another operation. The model accurately restated development expenditures of USD 1,654/1,251/1,030 million for 2007/2006/2005 from [table_4]. The hidden program computes the mean of 1,311.67. The question does not specify that operation.",
+    "issues": []
+  }
+]

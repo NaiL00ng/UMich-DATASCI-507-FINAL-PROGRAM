@@ -1,0 +1,122 @@
+[
+  {
+    "case": 11,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "The excerpt identifies the fourth quarter of 2008 (text_0) and gives the October figures of 29,704 shares at an average of $5.99 per share (table_1). Their product, approximately $177,926.96, estimates the value of shares withheld for taxes at the disclosed average price (text_33 and text_34). The model quoted both inputs but declined to calculate because the total was unstated. It also claimed the October row was missing."
+  },
+  {
+    "case": 11,
+    "method": "minilm",
+    "verdict": "incorrect_or_unsupported",
+    "note": "The 29,704 shares and $5.99 per share from table_1 are correct. Their product is approximately $177,926.96. The summary's $17,792.46 is incorrect. The period is confirmed by text_0, and text_33 and text_34 explain the withholding of shares."
+  },
+  {
+    "case": 12,
+    "method": "minilm",
+    "verdict": "incorrect_or_unsupported",
+    "note": "For 2008, leases were $136m, purchases $1,953m and the total $2,089m (table_1, table_2 and table_3). The annual share is 136 ÷ 2,089 ≈ 6.51%. Including all future years in the denominator gives approximately 2.70%. Neither supports the reported 9.5%. The expression in the summary, 2,089 ÷ (136 + 1,953), actually gives 100%."
+  },
+  {
+    "case": 12,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "The summary omitted the requested proportion. The 2008 lease share follows from table_1 and table_3 as 136 ÷ 2,089 ≈ 6.51%. For a denominator spanning all years, the amounts in table_3 sum to $5,031m, giving 2.70%. The summary also claimed a total of $1,742m after 2008, whereas the table gives $2,942m."
+  },
+  {
+    "case": 13,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "The model declined because sales were not stated directly for both years. According to text_18, $1.4bn represented 16% of sales in 2014 and $1.3bn represented 18% in 2013. Estimated growth is (1.4/0.16)/(1.3/0.18) − 1 ≈ 21.15%. Both expenditures and shares were rounded, so the estimate is approximate."
+  },
+  {
+    "case": 13,
+    "method": "minilm",
+    "verdict": "false_abstention",
+    "note": "The model discussed only the total in table_5. The sentences text_2 and text_3 identify this table as order backlog. Research and development spending of $1.4bn/$1.3bn and sales shares of 16%/18% in text_18 imply approximate net sales growth of 21.15% from 2013 to 2014 without explicit sales figures in the table."
+  },
+  {
+    "case": 14,
+    "method": "minilm",
+    "verdict": "false_abstention",
+    "note": "The sentence text_2 identifies outstanding balances as of 2011-12-31. The years in the rows indicate when draw periods end. The two category totals in table_6 are USD 7,616 million and USD 13,107 million, giving 7,616 ÷ 20,723 ≈ 36.75% across all products. The reference program uses only the row for draw periods ending in 2012. The question imposes no such restriction."
+  },
+  {
+    "case": 14,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "The model quoted $7,616m from table_6 but said the denominator was missing. The same row gives $13,107m for the other category, yielding a total of $20,723m and a share of about 36.75%. The sentence text_2 confirms the year-end 2011 date. The question gives no basis for restricting the calculation to the 2012 row selected by the reference program."
+  },
+  {
+    "case": 15,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "The 2017 opening balance of $178,413 thousand in table_1 equals the 2016 closing balance. The 2017 closing balance in table_8 was $172,945 thousand. The change is (172,945 − 178,413)/178,413 ≈ −3.06%. The model cited both values but declined to calculate."
+  },
+  {
+    "case": 15,
+    "method": "minilm",
+    "verdict": "justified_abstention",
+    "note": "The excerpt contains several changes in 2017 (table_2–table_5 and table_7) but neither the opening nor the closing balance for 2017. It also lacks the baseline and changes needed to reconstruct them. The model reasonably concluded that the percentage change from 2016 to 2017 could not be calculated."
+  },
+  {
+    "case": 16,
+    "method": "minilm",
+    "verdict": "supported_answer",
+    "note": "As of 2009-12-31, the fair value of commercial mortgages was $1,050m (table_1) and the amount measured at the lower of cost or market was $251m (table_2). Their ratio is 4.1833. The model reported 4.18 with the correct units, measurement basis and date."
+  },
+  {
+    "case": 16,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "In table_2, $251m corresponds to 2009-12-31. The 2008 amount is $747m. The model attributed $251m to 2008 and declined to answer. Combining it with $1,050m from table_1 yields 4.18 directly."
+  },
+  {
+    "case": 17,
+    "method": "tfidf",
+    "verdict": "incorrect_or_unsupported",
+    "note": "The summary gave $56.3m, explicitly excluding the $5.6m paid on 2007-01-30. The base price of $45.1m already excludes that payment according to text_3. Including the payment and up to $11.2m in potential consideration from text_4 gives a maximum total of approximately $61.9m. The $56.3m agrees with the reference program but omits consideration already paid."
+  },
+  {
+    "case": 17,
+    "method": "minilm",
+    "verdict": "incorrect_or_unsupported",
+    "note": "According to text_3, the $45.1m excludes $5.6m paid in 2007. The sentence text_4 allows up to another $11.2m in future payments. The summary reasonably excluded the guarantee in text_18 but omitted the prior payment. The maximum total should be approximately $61.9m. The reference program has the same omission."
+  },
+  {
+    "case": 18,
+    "method": "minilm",
+    "verdict": "partial_answer",
+    "note": "As of 2016-05-31, text_27 gives $5.5bn in cash, cash equivalents and short-term investments, including $4.6bn held abroad. The model correctly calculated 83.6% for those three categories combined. It did not explain that the excerpt lacks a domestic and foreign breakdown for cash and cash equivalents alone, leaving the narrower question unanswered."
+  },
+  {
+    "case": 18,
+    "method": "tfidf",
+    "verdict": "justified_abstention",
+    "note": "The reply ultimately explained correctly that cash and cash equivalents cannot be separated from short-term investments, so the requested foreign share cannot be calculated. Its opening sentence inaccurately described $4.6bn as foreign cash and equivalents. Both $4.6bn and $5.5bn in text_27 include short-term investments. The verdict applies only to the decision to abstain."
+  },
+  {
+    "case": 19,
+    "method": "tfidf",
+    "verdict": "false_abstention",
+    "note": "Net income of $338m in 2014 (table_4) and year-end assets of $6,239m (table_5) give about 5.42%. The common average-assets definition uses the mean of $6,190m at year-end 2013 and $6,239m at year-end 2014, yielding about 5.44%. The excerpt supports both. The model declined because the ratio was not directly reported and also introduced 2015. The output reached the token limit at “Therefore,” without giving an answer."
+  },
+  {
+    "case": 19,
+    "method": "minilm",
+    "verdict": "ambiguous",
+    "note": "The model correctly observed that the question does not specify year-end or average assets. FinQA uses year-end assets. The rows table_4 and table_5 support both conditional answers, 338/6,239 ≈ 5.42% or 338/[(6,190 + 6,239)/2] ≈ 5.44%. Both round to 5.4%. The reply gave neither value and therefore does not count as a supported numerical answer."
+  },
+  {
+    "case": 20,
+    "method": "minilm",
+    "verdict": "incorrect_or_unsupported",
+    "note": "The decline from 7,256 in 2010 to 2,472 in 2011 is supported by table_1. The direction and formula are correct. The change is (2,472 − 7,256)/7,256 × 100 = −65.9316%, which rounds to −65.9% at one decimal place. The reported −65.8% has a small arithmetic error of 0.13 percentage points."
+  },
+  {
+    "case": 20,
+    "method": "tfidf",
+    "verdict": "incorrect_or_unsupported",
+    "note": "The reply correctly quoted the years and the amounts of 7,256 and 2,472 from table_1. The percentage change of −65.9316% rounds to −65.9% at the precision used. The summary reported −65.8%, giving the right direction with a small numerical error."
+  }
+]
