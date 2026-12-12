@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/reproduced/
+/train.json
+/test.json
+.DS_Store
+.Rhistory
+/build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
